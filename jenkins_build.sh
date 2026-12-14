@@ -42,16 +42,16 @@ done
 echo "== 2. Start retraining on Kaggle (T4 x2)"
 cp -r kaggle work/kernel
 sed -i "s/^RUN_ID = .*/RUN_ID = \"$BUILD_NUMBER\"/; s/^BATCH_NAME = .*/BATCH_NAME = \"$NAME\"/" work/kernel/train.py
-PUSH=$(kaggle kernels push -p work/kernel --accelerator NvidiaTeslaT4 -t 2400 2>&1) || { echo "$PUSH"; exit 1; }
+PUSH=$(kaggle kernels push -p work/kernel --accelerator NvidiaTeslaT4 2>&1) || { echo "$PUSH"; exit 1; }
 echo "$PUSH"
 [[ "${PUSH,,}" == *"successfully pushed"* && "${PUSH,,}" != *"not valid"* ]] || exit 1
 
-echo "== 3. Wait for Kaggle (40 min max)"
+echo "== 3. Wait for Kaggle (no Jenkins timeout)"
 sleep 60   # otherwise we may read the PREVIOUS run's status
-DEADLINE=$(( $(date +%s) + 2400 ))
 FAILED='status "(kernelworkerstatus\.)?(error|cancel)'
 while true; do
-  S=$(kaggle kernels status "$KERNEL" 2>&1 || true)
+  STATUS_RC=0
+  S=$(kaggle kernels status "$KERNEL" 2>&1) || STATUS_RC=$?
   echo "$S"
   S=${S,,}
   if [[ "$S" == *'kernelworkerstatus.complete'* || "$S" == *'status "complete"'* ]]; then break; fi
@@ -60,7 +60,6 @@ while true; do
     tail -c 4000 work/out/*.log || true
     exit 1
   fi
-  (( $(date +%s) < DEADLINE )) || { echo "Timed out"; exit 1; }
   sleep 30
 done
 
