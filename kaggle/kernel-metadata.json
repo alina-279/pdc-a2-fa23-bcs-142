@@ -1,5 +1,5 @@
 {
-  "id": "YOUR_KAGGLE_USERNAME/fa23-bcs-142-train",
+  "id": "alinaaahassan/fa23-bcs-142-train",
   "title": "fa23-bcs-142-train",
   "code_file": "train.py",
   "language": "python",
@@ -10,8 +10,8 @@
   "machine_shape": "NvidiaTeslaT4",
   "dataset_sources": [
     "dansbecker/food-101",
-    "YOUR_KAGGLE_USERNAME/fa23-bcs-142-batch",
-    "YOUR_KAGGLE_USERNAME/fa23-bcs-142-checkpoint"
+    "alinaaahassan/fa23-bcs-142-batch",
+    "alinaaahassan/fa23-bcs-142-checkpoint"
   ],
   "competition_sources": [],
   "kernel_sources": []

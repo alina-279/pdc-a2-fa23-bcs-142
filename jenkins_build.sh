@@ -4,7 +4,7 @@
 set -euo pipefail
 export PATH="/opt/kaggle/bin:$PATH"
 
-KUSER="YOUR_KAGGLE_USERNAME"
+KUSER="alinaaahassan"
 ID="fa23-bcs-142"
 KERNEL="$KUSER/$ID-train"
 BATCH_DS="$KUSER/$ID-batch"
