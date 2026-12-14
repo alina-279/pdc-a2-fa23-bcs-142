@@ -9,7 +9,7 @@ ID="fa23-bcs-142"
 KERNEL="$KUSER/$ID-train"
 BATCH_DS="$KUSER/$ID-batch"
 CKPT_DS="$KUSER/$ID-checkpoint"
-IMAGE="$DH_USER/$ID-food101"
+IMAGE="$DH_USER/fa23-bcs-142-food101"
 APP_URL="http://localhost:8000"
 
 dataset_meta() {  # folder, dataset id, title
@@ -84,8 +84,8 @@ if awk -v n="$NEW" -v o="$OLD" 'BEGIN { exit !(n + 0 > o + 0) }'; then
   echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
   docker push "$IMAGE:build-$BUILD_NUMBER"
   docker push "$IMAGE:latest"
-  docker rm -f food101 || true
-  docker run -d --name food101 --restart always -p 8000:8000 "$IMAGE:latest"
+  docker rm -f food101-api || true
+  docker run -d --name food101-api --restart always -p 8000:8000 "$IMAGE:latest"
 
   for _ in $(seq 30); do sleep 4; curl -sf "$APP_URL/accuracy" && break; done; echo
   [ "$(curl -sf "$APP_URL/accuracy" | jq -r .model_version)" = "build-$BUILD_NUMBER" ]
